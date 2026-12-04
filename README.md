@@ -11,6 +11,22 @@ Lightweight, zero-dependency web dashboard and configuration manager for **Knot 
   - **Raw Lua Editor:** Edit `/etc/knot-resolver/kresd.conf` with automatic backup (`kresd.conf.bak`) and rollback on syntax error.
 - **Cache Operations:** One-click LMDB cache flush (`cache.clear()`) and Tranco top-15k cache warming.
 
+## Prerequisites
+
+- Linux VPS running `systemd` and **Knot Resolver** (`kresd@1`)
+- Python 3 (standard library only, no `pip` packages required)
+- `curl`, `unzip`, and `dig` (`dnsutils` / `bind-utils`) for `warm-tranco.sh`
+
+## Quick Install
+
+```bash
+git clone https://github.com/zapraweb250/knot-resolver-dashboard.git
+cd knot-resolver-dashboard
+sudo ./install.sh
+sudo nano /etc/default/knot-monitor
+sudo systemctl restart knot-monitor.service
+```
+
 ## Access & Reverse Proxy
 
 By default, the monitor listens on `127.0.0.1:8088`. Expose it securely via a reverse proxy (such as Nginx) or SSH/VPN tunnel:
@@ -19,6 +35,6 @@ By default, the monitor listens on `127.0.0.1:8088`. Expose it securely via a re
 location /knot/ {
     proxy_pass [http://127.0.0.1:8088/](http://127.0.0.1:8088/);
     proxy_set_header Host $host;
-    proxy_set_header X-Real-IP$remote_addr;
+    proxy_set_header X-Real-IP $remote_addr;
 }
 ```
