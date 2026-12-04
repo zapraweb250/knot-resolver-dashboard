@@ -10,4 +10,15 @@ Lightweight, zero-dependency web dashboard and configuration manager for **Knot 
   - **Node & Peer:** Customize dashboard node title, peer ping IP/label, and `tmpfs` size directly from the UI.
   - **Raw Lua Editor:** Edit `/etc/knot-resolver/kresd.conf` with automatic backup (`kresd.conf.bak`) and rollback on syntax error.
 - **Cache Operations:** One-click LMDB cache flush (`cache.clear()`) and Tranco top-15k cache warming.
+
+## Access & Reverse Proxy
+
+By default, the monitor listens on `127.0.0.1:8088`. Expose it securely via a reverse proxy (such as Nginx) or SSH/VPN tunnel:
+
+```nginx
+location /knot/ {
+    proxy_pass [http://127.0.0.1:8088/](http://127.0.0.1:8088/);
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP$remote_addr;
+}
 ```
