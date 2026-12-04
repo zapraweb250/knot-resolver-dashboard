@@ -67,3 +67,19 @@ Included helper scripts and systemd units:
 - `dns-notrack.sh`: optional firewall/conntrack helper script installed to `/usr/local/bin/`.
 - `examples/kresd.conf.example` & `systemd/kresd@1-override.conf`: reference Knot Resolver tuning templates.
 
+## Security Note
+
+This dashboard performs administrative operations (`kresd.conf` edits, cache flushes, `tmpfs` adjustments, and service restarts). Keep it bound to `127.0.0.1`, use strong credentials plus a random `KNOT_MON_SECRET`, and protect remote access with HTTPS, authentication, or a private network/VPN.
+
+## Project Structure
+
+```text
+knot-resolver-dashboard/
+|-- install.sh
+|-- warm-tranco.sh
+|-- dns-notrack.sh
+|-- examples/kresd.conf.example
+|-- systemd/kresd@1-override.conf
+|-- LICENSE
+`-- README.md
+```
