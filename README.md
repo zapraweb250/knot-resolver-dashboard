@@ -2,6 +2,8 @@
 
 Lightweight, zero-dependency web dashboard and configuration manager for **Knot Resolver (`kresd@1`)**, built with Python standard library (`http.server`) and designed for low-RAM VPS setups running LMDB cache on `tmpfs`.
 
+> **Quick glossary for beginners:** `kresd@1` is the Knot Resolver DNS service, `LMDB` is its local DNS cache database, and `tmpfs` stores that cache in RAM for fast reads and low disk wear.
+
 ## Features
 
 - **Real-time Telemetry:** Total queries, cache hit ratio, latency buckets (`<=1ms`, `1-10ms`, `>10ms`), DNSSEC AD validation, `SERVFAIL` counter, and `tmpfs` RAM usage.
@@ -19,21 +21,26 @@ Lightweight, zero-dependency web dashboard and configuration manager for **Knot 
 
 ## Quick Install
 
+1. Clone the repository and run the installer:
 ```bash
 git clone https://github.com/zapraweb250/knot-resolver-dashboard.git
 cd knot-resolver-dashboard
 sudo ./install.sh
+```
+
+2. Set your login credentials and node settings in `/etc/default/knot-monitor` (`KNOT_MON_USER`, `KNOT_MON_PASS`, and a random `KNOT_MON_SECRET`):
+```bash
 sudo nano /etc/default/knot-monitor
 sudo systemctl restart knot-monitor.service
 ```
 
 ## Access & Reverse Proxy
 
-By default, the monitor listens on `127.0.0.1:8088`. Expose it securely via a reverse proxy (such as Nginx) or SSH/VPN tunnel:
+By default, the monitor listens only on `127.0.0.1:8088` (not exposed directly to the public internet). You can reach it via an SSH port forward (`ssh -L 8088:127.0.0.1:8088 user@your-vps-ip` then open `http://127.0.0.1:8088`) or expose it behind a reverse proxy such as Nginx:
 
 ```nginx
 location /knot/ {
-    proxy_pass [http://127.0.0.1:8088/](http://127.0.0.1:8088/);
+    proxy_pass http://127.0.0.1:8088/;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
 }
