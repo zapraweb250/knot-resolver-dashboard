@@ -45,3 +45,25 @@ location /knot/ {
     proxy_set_header X-Real-IP $remote_addr;
 }
 ```
+
+## Configuration & Scripts
+
+Key environment variables in `/etc/default/knot-monitor`:
+
+```env
+KNOT_MON_USER=admin
+KNOT_MON_PASS=change-this-password
+KNOT_MON_SECRET=replace-with-openssl-rand-hex-32
+KNOT_NODE_TITLE=Knot-Node-1
+KNOT_PEER_IP=1.1.1.1
+KNOT_TMPFS_MAX_MB=256
+```
+
+Tip: generate a strong `KNOT_MON_SECRET` with `openssl rand -hex 32`.
+
+Included helper scripts and systemd units:
+
+- `warm-tranco.sh` & `warm-tranco.timer`: periodically warms the cache using top domains.
+- `dns-notrack.sh`: optional firewall/conntrack helper script installed to `/usr/local/bin/`.
+- `examples/kresd.conf.example` & `systemd/kresd@1-override.conf`: reference Knot Resolver tuning templates.
+
