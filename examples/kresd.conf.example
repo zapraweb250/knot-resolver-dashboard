@@ -1,0 +1,22 @@
+net.ipv6 = false
+net.listen('0.0.0.0', 53, { kind = 'dns' })
+net.bufsize(1232)
+
+modules = {
+  'hints > iterate',
+  'stats',
+  'predict',
+  'prefill',
+  'serve_stale < iterate',
+  'view',
+  'cache',
+  'nsid',
+}
+
+view:addr('127.0.0.0/8', policy.all(policy.PASS))
+view:addr('0.0.0.0/0', policy.all(policy.DROP))
+
+cache.size = 650 * MB
+cache.min_ttl(900)
+cache.max_ttl(86400)
+cache.ns_tout(1200)

@@ -1,0 +1,8 @@
+[Unit]
+Description=Knot Resolver Tranco Top Domains Cache Warmer
+After=network-online.target kresd@1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/warm-tranco.sh 127.0.0.1 53 15000
+Nice=10
