@@ -81,5 +81,5 @@ knot-resolver-dashboard/
 |-- examples/kresd.conf.example
 |-- systemd/kresd@1-override.conf
 |-- LICENSE
-`-- README.md
+|-- README.md
 ```
